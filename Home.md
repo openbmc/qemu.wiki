@@ -8,9 +8,16 @@ Welcome to the qemu wiki!
 * I2C 
  * OCC model 
 
-* BT device  
+* BT device  (part of the LPC Controller)
   * provide a backend for an external connection with the pnv platform.
   * host simulator ?
+
+* GPIO Controller
+ * should be useful for debug.
+
+* VUART Controller 
+  * over LPC 
+  * use -chardev for external connection 
 
 # Development
 
