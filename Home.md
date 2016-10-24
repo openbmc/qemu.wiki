@@ -17,7 +17,10 @@ Welcome to the qemu wiki!
 
 * VUART Controller 
   * over LPC 
-  * use -chardev for external connection 
+  * use -chardev for external connection
+
+* Clock infrastructure
+  * Derive clock rates from strapping and SCU clock registers
 
 # Development
 
