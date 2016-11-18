@@ -39,9 +39,10 @@ Welcome to the qemu wiki!
 
 * I2C 
  * tmp42{123} device model
+ * rx8900 RTC
 
 * Watch dog
-  * some fixes required for linux reboot. Clocking seem wrong.
+  * fixes required for linux reboot. done. 
   * to upstream
 
 * SuperIO
@@ -49,7 +50,7 @@ Welcome to the qemu wiki!
 
 ## Boards/Machines
 
-* Witherspoon support
+* Romulus support
  * requires some change to configure a second CS. use HW strapping SCU70[WDT2]
 
 ## CPU
@@ -61,7 +62,8 @@ Welcome to the qemu wiki!
 ## target for qemu-2.9
 
 * smc: DMA and command mode
-* witherspoon
+* romulus
+* watchdog
 * ftgmac100 ? 
 
 ## qemu-2.8
