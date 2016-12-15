@@ -14,6 +14,7 @@ Welcome to the qemu wiki!
 
 * GPIO Controller
  * should be useful for debug.
+ * RX8900 INT line should be connected to GPIOJ0 for Witherspoon
 
 * VUART Controller 
   * over LPC 
