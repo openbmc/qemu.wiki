@@ -28,44 +28,35 @@ Welcome to the qemu wiki!
 ## Controllers
 
 * Static memory 
- * boot from flash. requires TCG modification to boot from a MMIO region. Complex.
- * command mode support to upstream
- * dma support to upstream
- * model option for the command line ? 
+ * dummy bytes for fast read in user mode 
 
 * Network FTGMAC100
  * basic support seems stable
  * fix u-boot support
  * check missing features before upstream
 
-* I2C 
- * tmp42{123} device model
- * rx8900 RTC
-
-* Watch dog
-  * fixes required for linux reboot. done. 
-  * to upstream
-
 * SuperIO
   * required For OpenPOWER systems to access the flash. Will change in P9.
 
 ## Boards/Machines
 
-* Romulus support
- * requires some change to configure a second CS. use HW strapping SCU70[WDT2]
-
-## CPU
-
-* target-arm: Add VBAR support to ARM1176 CPUs. See this [patch](https://github.com/legoater/qemu/commit/1af6e35fb9dcfea2295dcbcafd4ef1f55d90fdb2).
-
 # Upstream
+
+## target for qemu-2.10
+* ftgmac100 (sent but did not get review)
 
 ## target for qemu-2.9
 
-* smc: DMA and command mode
-* romulus
-* watchdog
-* ftgmac100 ? 
+* target-arm: Add VBAR support to ARM1176 CPUs. (done)
+* romulus machine (done)
+* smc: 
+ * boot from flash image (done)
+ * command mode (done)
+ * dummy bytes for fast read in user mode (pending)
+ * DMA (to send)
+* watchdog (sent)
+* tmp42{123} device model (sent)
+* rx8900 RTC  (sent)
 
 ## qemu-2.8
 
