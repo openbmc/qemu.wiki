@@ -22,13 +22,13 @@ Welcome to the qemu wiki!
 
 * Clock infrastructure
   * Derive clock rates from strapping and SCU clock registers
+  * [proposal]( http://patchwork.ozlabs.org/patch/733401/) KONRAD Frederic
+
+* MBOX
 
 # Development
 
 ## Controllers
-
-* Static memory 
- * dummy bytes for fast read in user mode 
 
 * Network FTGMAC100
  * basic support seems stable
@@ -44,6 +44,9 @@ Welcome to the qemu wiki!
 
 ## target for qemu-2.10
 * ftgmac100 (sent but did not get review)
+* smc: 
+ * dummy bytes for fast read in user mode
+ * DMA 
 
 ## target for qemu-2.9
 
@@ -52,9 +55,8 @@ Welcome to the qemu wiki!
 * smc: 
  * boot from flash image (done)
  * command mode (done)
- * dummy bytes for fast read in user mode (pending)
- * DMA (to send)
-* watchdog (sent)
+ * dummy bytes for fast read in command mode (done)
+* watchdog (done)
 * tmp42{123} device model (sent)
 * rx8900 RTC  (sent)
 
