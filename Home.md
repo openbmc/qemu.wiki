@@ -29,11 +29,13 @@ Welcome to the qemu wiki!
 ## Controllers
 
 * Network FTGMAC100
-  * linux basic support seems stable for kernel 4.7, 4.10, and new driver from benh
-  * u-boot support ok. could tftp an image to boot.
-  * Some problems with iperf
-  * check missing features before upstream
-    * multicast
+  * linux basic support for kernel 4.7, 4.10, and new driver from benh
+  * u-boot support ok. can tftp an image to boot.
+  * missing features : 
+    * NCSI (only on user mode network stack)
+    * IEEE 802.1Q VLAN 
+    * High Priority Transmit Queue
+    * Wake-On-LAN functions
 
 * SuperIO
   * required For OpenPOWER systems to access the flash. Will change in P9.
