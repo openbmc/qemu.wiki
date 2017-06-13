@@ -4,19 +4,14 @@ Welcome to the qemu wiki!
 
 * NCSI support
   * currently only a fake user mode network stack (slirp) [backend](https://github.com/openbmc/qemu/commit/aa3a881f2d3d55f0c2e738c35400eefe53cf275c).
-* I2C 
-  * OCC model 
-* BT device  (part of the LPC Controller)
-  * provide a backend for an external connection with the pnv platform.
-  * do we need a host simulator ?
+
+* OCC model 
+
+* LPC controller
 
 * GPIO Controller
   * should be useful for debug.
   * RX8900 INT line should be connected to GPIOJ0 for Witherspoon (This is needed if RTC alarms are used)
-
-* VUART Controller 
-  * over LPC 
-  * use -chardev for external connection
 
 * Clock infrastructure
   * Derive clock rates from strapping and SCU clock registers
@@ -28,6 +23,18 @@ Welcome to the qemu wiki!
 
 ## Controllers
 
+* I2C 
+  * DMA support (used by Aspeed SDK 4)
+
+* BT device  (part of the LPC Controller)
+  * initial implementation done
+  * provide a backend for an external connection with the pnv machine.
+
+* VUART Controller 
+  * dummy implementation done (no shared registers with the host)
+  * over LPC 
+  * use -chardev for external connection
+
 * Network FTGMAC100
   * linux basic support for kernel 4.7, 4.10, and new driver from benh
   * u-boot support ok. can tftp an image to boot.
@@ -37,8 +44,14 @@ Welcome to the qemu wiki!
     * High Priority Transmit Queue
     * Wake-On-LAN functions
 
+* SMC: 
+  * dummy bytes for fast read in user mode
+  * DMA (rework current implementation with a private address space)
+
 * SuperIO
   * required For OpenPOWER systems to access the flash. Will change in P9.
+
+* rx8900 RTC  (Romulus machine)
 
 ## Boards/Machines
 
@@ -47,11 +60,10 @@ Welcome to the qemu wiki!
 # Upstream
 
 ## target for qemu-2.10
-* ftgmac100 (sent but did not get review)
-* slirp/ncsi
-* smc: 
-  * dummy bytes for fast read in user mode
-  * DMA 
+* ftgmac100 (done)
+* slirp/ncsi (done)
+* ADC (sent)
+* tmp42{123} device model (done)
 
 ## qemu-2.9
 
