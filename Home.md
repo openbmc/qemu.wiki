@@ -27,12 +27,11 @@ Welcome to the qemu wiki!
   * DMA support (used by Aspeed SDK 4)
 
 * BT device  (part of the LPC Controller)
-  * initial implementation done
-  * provide a backend for an external connection with the pnv machine.
+  * initial implementation done using the OpenIPMI simulator protocol for a virtual machine described in : https://github.com/cminyard/openipmi/blob/master/lanserv/README.vm
+  * use -chardev to connect a PowerNV QEMU machine.
 
 * VUART Controller 
-  * dummy implementation done (no shared registers with the host)
-  * over LPC 
+  * dummy implementation done, no register handling, just a serial backend.
   * use -chardev for external connection
 
 * Network FTGMAC100
