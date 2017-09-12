@@ -19,6 +19,15 @@ Welcome to the qemu wiki!
 
 * MBOX
 
+* FSI
+
+* Devices
+  * ir35221
+  * dps310
+  * max31785a
+  * bmp280
+  * ucd90160
+
 # Development in progress
 
 ## Controllers
@@ -50,13 +59,20 @@ Welcome to the qemu wiki!
 * SuperIO
   * required For OpenPOWER systems to access the flash. Will change in P9.
 
-* rx8900 RTC  (Romulus machine)
+## Devices
+
+* rx8900 RTC  (Romulus and Witherspoon machine)
+* pca955x
 
 ## Boards/Machines
 
-* witherspoon ? 
+* Witherspoon 
 
 # Upstream
+
+## target for qemu-2.11
+* ADC
+* Witherspoon
 
 ## target for qemu-2.10
 * ftgmac100 (done)
