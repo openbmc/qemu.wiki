@@ -2,11 +2,6 @@ Welcome to the qemu wiki!
 
 # TODO
 
-* NCSI support
-  * currently only a fake user mode network stack (slirp) [backend](https://github.com/openbmc/qemu/commit/aa3a881f2d3d55f0c2e738c35400eefe53cf275c).
-
-* OCC model 
-
 * LPC controller
 
 * GPIO Controller
@@ -21,6 +16,11 @@ Welcome to the qemu wiki!
 
 * FSI
 
+* NCSI support
+  * currently only a fake user mode network stack (slirp) [backend](https://github.com/openbmc/qemu/commit/aa3a881f2d3d55f0c2e738c35400eefe53cf275c).
+
+* OCC model ?
+
 * Devices
   * ir35221
   * dps310
@@ -28,13 +28,16 @@ Welcome to the qemu wiki!
   * bmp280
   * ucd90160
 
-# Development in progress
-
-## Controllers
-
 * I2C 
   * DMA support (used by Aspeed SDK 4)
 
+* Network FTGMAC100
+  * High Priority Transmit Queue
+  * Wake-On-LAN functions
+
+# Development in progress
+
+## Controllers
 * BT device  (part of the LPC Controller)
   * initial implementation done using the OpenIPMI simulator protocol for a virtual machine described in : https://github.com/cminyard/openipmi/blob/master/lanserv/README.vm
   * use -chardev to connect a PowerNV QEMU machine.
@@ -43,17 +46,7 @@ Welcome to the qemu wiki!
   * dummy implementation done, no register handling, just a serial backend.
   * use -chardev for external connection
 
-* Network FTGMAC100
-  * linux basic support for kernel 4.7, 4.10, and new driver from benh
-  * u-boot support ok. can tftp an image to boot.
-  * missing features : 
-    * NCSI (only on user mode network stack)
-    * IEEE 802.1Q VLAN 
-    * High Priority Transmit Queue
-    * Wake-On-LAN functions
-
 * SMC: 
-  * dummy bytes for fast read in user mode
   * DMA (rework current implementation with a private address space)
 
 * SuperIO
@@ -61,14 +54,17 @@ Welcome to the qemu wiki!
 
 ## Devices
 
-* rx8900 RTC  (Romulus and Witherspoon machine)
-* pca955x
-
 ## Boards/Machines
 
-* Witherspoon 
-
 # Upstream
+
+## target for qemu-3.0
+* SuperIO, iLPC2AHB device
+* pca955x (done)
+* Witherspoon (done)
+* FTGMAC100 IEEE 802.1Q VLAN support  (done)
+
+## target for qemu-2.12
 
 ## target for qemu-2.11
 * ADC
