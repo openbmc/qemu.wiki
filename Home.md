@@ -2,6 +2,10 @@ Welcome to the qemu wiki!
 
 # TODO
 
+* AST2600 framework
+  * CPU (cortex-a7?)
+  * Timer, Interrupt and SMC 
+  
 * LPC controller
 
 * GPIO Controller
