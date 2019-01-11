@@ -36,6 +36,9 @@ Welcome to the qemu wiki!
   * High Priority Transmit Queue
   * Wake-On-LAN functions
 
+* WDT
+  * reset mask registers
+
 # Development in progress
 
 ## Controllers
@@ -70,6 +73,7 @@ Welcome to the qemu wiki!
   * new MDIO interface
 * SuperIO
 * Timer fixes
+* Poweroff
 
 ## qemu-3.1
 
