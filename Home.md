@@ -28,9 +28,6 @@ Welcome to the qemu wiki!
   * bmp280
   * ucd90160
 
-* I2C 
-  * DMA support (used by Aspeed SDK 4)
-
 * Network FTGMAC100
   * High Priority Transmit Queue
   * Wake-On-LAN functions
@@ -38,6 +35,7 @@ Welcome to the qemu wiki!
 # Development in progress
 
 ## Controllers
+
 * BT device  (part of the LPC Controller)
   * initial implementation done using the OpenIPMI simulator protocol for a virtual machine described in : https://github.com/cminyard/openipmi/blob/master/lanserv/README.vm
   * use -chardev to connect a PowerNV QEMU machine.
@@ -58,19 +56,30 @@ Welcome to the qemu wiki!
 
 # Upstream
 
-## target for qemu-3.0
-* SuperIO, iLPC2AHB device
+## target for qemu-4.0
+
+* I2C 
+  * DMA support (used by Aspeed SDK 4)
+* SMC controller
+  * DMA support
+* Network FTGMAC100
+  * new MDIO interface
+* SuperIO
+* Timer fixes
+
+## qemu-3.1
+
+## qemu-3.0
 * pca955x (done)
 * Witherspoon (done)
 * FTGMAC100 IEEE 802.1Q VLAN support  (done)
 
-## target for qemu-2.12
+## qemu-2.12
 
-## target for qemu-2.11
-* ADC
+## qemu-2.11
 * Witherspoon
 
-## target for qemu-2.10
+## qemu-2.10
 * ftgmac100 (done)
 * slirp/ncsi (done)
 * ADC (sent)
