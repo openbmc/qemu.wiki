@@ -2,19 +2,18 @@ Welcome to the qemu wiki!
 
 # TODO
 
-* AST2600 framework
+* AST2600 framework, SoC and machine
   * CPU (cortex-a7?)
-  * Timer, Interrupt and SMC 
+  * Timer, Interrupt and SMC
   
 * LPC controller
 
 * GPIO Controller
   * should be useful for debug.
-  * RX8900 INT line should be connected to GPIOJ0 for Witherspoon (This is needed if RTC alarms are used)
 
 * Clock infrastructure
   * Derive clock rates from strapping and SCU clock registers
-  * review [proposal]( http://patchwork.ozlabs.org/patch/733401/) from Frederic KONRAD
+  * [Clock framework API](https://lists.gnu.org/archive/html/qemu-devel/2018-10/msg00310.html) from GreenSoCs
 
 * MBOX
 
@@ -26,11 +25,12 @@ Welcome to the qemu wiki!
 * OCC model ?
 
 * Devices
-  * ir35221
-  * dps310
-  * max31785a
-  * bmp280
-  * ucd90160
+  * ir35221 (hardware monitoring)
+  * dps310 (pressure, temp)
+  * max31785a (fan control)
+  * bmp280 (pressure, temp)
+  * ucd90160 (witherspoon power-supply)
+  * cffps1 (witherspoon power-supply)
 
 * Network FTGMAC100
   * High Priority Transmit Queue
@@ -39,7 +39,14 @@ Welcome to the qemu wiki!
 * WDT
   * reset mask registers
 
+* MCTP/PLDM models
+  * requires PCI bus for transport ?  
+
 # Development in progress
+
+## Bugs
+
+* SQUASHFS error on QEMU witherspoon. Still occuring ? 
 
 ## Controllers
 
@@ -57,7 +64,12 @@ Welcome to the qemu wiki!
 * SuperIO
   * required For OpenPOWER systems to access the flash. Will change in P9.
 
+* ADC
+  * requires support for unaligned accesses
+
 ## Devices
+
+* RX8900 (abandoned)  
 
 ## Boards/Machines
 
