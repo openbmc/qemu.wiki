@@ -3,19 +3,22 @@ Welcome to the qemu wiki!
 # TODO
 
 * AST2600 framework, SoC and machine
-  * CPU (cortex-a7?)
+  * CPU (cortex-a7) / SMP (Joel)
   * Timer, Interrupt and SMC
+  * SCU (Joel)
+  * MAC and MDIO (Cedric)
   
 * LPC controller
 
-* GPIO Controller
+* GPIO Controller (Rashmica)
   * should be useful for debug.
 
 * Clock infrastructure
   * Derive clock rates from strapping and SCU clock registers
   * [Clock framework API](https://lists.gnu.org/archive/html/qemu-devel/2018-10/msg00310.html) from GreenSoCs
 
-* MBOX
+* HIOMAP
+  * First cut of patch in Cedric's aspeed-4.1 tree
 
 * FSI
 
