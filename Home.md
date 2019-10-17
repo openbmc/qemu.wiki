@@ -1,26 +1,12 @@
 Welcome to the qemu wiki!
 
 # TODO
-
-* AST2600 framework, SoC and machine
-  * CPU (cortex-a7) / SMP (Joel)
-  * Timer, Interrupt and SMC
-  * SCU (Joel)
-  * MAC and MDIO (Cedric)
   
 * LPC controller
-
-* GPIO Controller (Rashmica)
-  * should be useful for debug.
 
 * Clock infrastructure
   * Derive clock rates from strapping and SCU clock registers
   * [Clock framework API](https://lists.gnu.org/archive/html/qemu-devel/2018-10/msg00310.html) from GreenSoCs
-
-* HIOMAP
-  * First cut of patch in Cedric's aspeed-4.1 tree
-
-* FSI
 
 * NCSI support
   * currently only a fake user mode network stack (slirp) [backend](https://github.com/openbmc/qemu/commit/aa3a881f2d3d55f0c2e738c35400eefe53cf275c).
@@ -34,10 +20,6 @@ Welcome to the qemu wiki!
   * bmp280 (pressure, temp)
   * ucd90160 (witherspoon power-supply)
   * cffps1 (witherspoon power-supply)
-
-* Network FTGMAC100
-  * High Priority Transmit Queue
-  * Wake-On-LAN functions
 
 * WDT
   * reset mask registers
@@ -61,14 +43,16 @@ Welcome to the qemu wiki!
   * dummy implementation done, no register handling, just a serial backend.
   * use -chardev for external connection
 
-* SMC: 
-  * DMA (rework current implementation with a private address space)
-
 * SuperIO
   * required For OpenPOWER systems to access the flash. Will change in P9.
 
 * ADC
   * requires support for unaligned accesses
+
+* FSI 
+
+* HIOMAP
+  * See patch in Cedric's powernv-4.2 tree
 
 ## Devices
 
@@ -78,21 +62,35 @@ Welcome to the qemu wiki!
 
 # Upstream
 
-## target for qemu-4.0
+## target for qemu-4.1
 
-* I2C 
-  * DMA support (used by Aspeed SDK 4)
+* AST2600 SoC
+* GPIO controller
+* I2C (in progress)
+  * DMA support
+  * Pool buffer support
 * SMC controller
   * DMA support
 * Network FTGMAC100
   * new MDIO interface
-* SuperIO
-* Timer fixes
-* Poweroff
+* Timer fixes on ast2500
 
-## qemu-3.1
+## qemu-4.1
+
+* VIC: support for legacy registers
+* swift machine
+* SoC rework for AST2600
+* XDMA controller
+* RTC controller
+
+## qemu-4.0
+
+* SMC: SPI transfer snooping
 
 ## qemu-3.0
+
+* I2C fixes
+* SDMC fixes
 * pca955x (done)
 * Witherspoon (done)
 * FTGMAC100 IEEE 802.1Q VLAN support  (done)
