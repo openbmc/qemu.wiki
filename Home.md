@@ -29,10 +29,6 @@ Welcome to the qemu wiki!
 
 # Development in progress
 
-## Bugs
-
-* SQUASHFS error on QEMU witherspoon. Still occuring ? 
-
 ## Controllers
 
 * BT device  (part of the LPC Controller)
@@ -43,32 +39,31 @@ Welcome to the qemu wiki!
   * dummy implementation done, no register handling, just a serial backend.
   * use -chardev for external connection
 
-* SuperIO
-  * required For OpenPOWER systems to access the flash. Will change in P9.
-
 * ADC
   * requires support for unaligned accesses
 
 * FSI 
-
-* HIOMAP
-  * See patch in Cedric's powernv-4.2 tree
-
-## Devices
-
-* RX8900 (abandoned)  
-
-## Boards/Machines
+  * review yet to be done 
 
 # Upstream
 
-## target for qemu-4.1
+## target for qemu-5.0
+
+* SMC
+  * SQUASHFS error on witherspoon machine fixed ! (to be reviewed)
+  * `execute-in-place` option
+* AST2600 
+  * fixes
+  * CPU clock frequency
+  * eMMC 
+* I2C
+  * DMA support
+  * Pool buffer support 
+
+## qemu-4.2
 
 * AST2600 SoC
 * GPIO controller
-* I2C (in progress)
-  * DMA support
-  * Pool buffer support
 * SMC controller
   * DMA support
 * Network FTGMAC100
