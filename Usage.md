@@ -1,5 +1,3 @@
-# Examples of how to use Qemu
-
 ## Device information
 
 This section describes some of the devices that can be configured on the 
