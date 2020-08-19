@@ -27,6 +27,12 @@ Welcome to the qemu wiki!
 * MCTP/PLDM models
   * requires PCI bus for transport ?  
 
+* AST2600 Booting
+  * eMMC model
+  * boot from eMMC
+  * boot from SPL in SRAM
+  * Secure boot
+
 # Development in progress
 
 ## Controllers
@@ -44,12 +50,6 @@ Welcome to the qemu wiki!
 
 * FSI 
   * review yet to be done 
-
-* AST2600 Booting
-  * eMMC model
-  * boot from eMMC
-  * boot from SPL in SRAM
-  * Secure boot
 
 # Upstream
 
