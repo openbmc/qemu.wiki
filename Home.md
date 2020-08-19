@@ -45,12 +45,31 @@ Welcome to the qemu wiki!
 * FSI 
   * review yet to be done 
 
+* AST2600 Booting
+  * eMMC model
+  * boot from eMMC
+  * boot from SPL in SRAM
+  * Secure boot
+
 # Upstream
 
-## target for qemu-5.0
+## target for qemu-5.2
+*  Supermicro X11 BMC (AST2600) machine
+
+## qemu-5.1
+* AST2600
+  * SMP
+  * AST2600 A1 support
+  * SDMC fix for u-boot on A1
+  * Simplified network device command line
+  * Removed need to pass cpu count and memory size
+
+* sonorapass-bmc machine from Facebook
+
+## qemu-5.0
 
 * SMC
-  * SQUASHFS error on witherspoon machine fixed ! (to be reviewed)
+  * SQUASHFS error on witherspoon machine fixed !
   * `execute-in-place` option
 * AST2600 
   * fixes
