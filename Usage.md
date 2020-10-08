@@ -146,3 +146,27 @@ ast# bootm
      Description:  Linux kernel
      Type:         Kernel Image
 ```
+
+### Tacoma eMMC
+
+This is a work in progress
+
+QEMU currently has a limitation where a SD image must be a power of two, so extend the size of the image to 16GB using the `truncate` tool. We then create a compressed qcow2 image to save space.
+
+```
+wget https://jenkins.openbmc.org/view/latest/job/latest-master/label=docker-builder,target=witherspoon-tacoma/lastSuccessfulBuild/artifact/openbmc/build/tmp/deploy/images/witherspoon-tacoma/aspeed-bmc-opp-tacoma.dtb
+wget https://jenkins.openbmc.org/view/latest/job/latest-master/label=docker-builder,target=witherspoon-tacoma/lastSuccessfulBuild/artifact/openbmc/build/tmp/deploy/images/witherspoon-tacoma/fitImage-linux.bin-witherspoon-tacoma
+wget https://jenkins.openbmc.org/view/latest/job/latest-master/label=docker-builder,target=witherspoon-tacoma/lastSuccessfulBuild/artifact/openbmc/build/tmp/deploy/images/witherspoon-tacoma/obmc-phosphor-image-witherspoon-tacoma.wic.xz
+unxz obmc-phosphor-image-witherspoon-tacoma.wic.xz
+truncate -s 16G obmc-phosphor-image-witherspoon-tacoma.wic
+qemu-img convert -c -O qcow2 obmc-phosphor-image-witherspoon-tacoma.wic obmc-phosphor-image-witherspoon-tacoma.wic.qcow2
+```
+
+```
+qemu-system-arm -M tacoma-bmc -nic user,hostfwd=::2222-:22,tftp=/srv/tftp/ -nographic \
+ -drive file=obmc-phosphor-image-witherspoon-tacoma.wic.qcow2,if=sd,index=2 -snapshot \
+ -kernel fitImage-linux.bin-witherspoon-tacoma -dtb aspeed-bmc-opp-tacoma.dtb \
+ -append "console=ttyS4,115200n8 root=PARTLABEL=rofs-a"
+```
+
+Note that the image as of 2020-10-08 will fail to mount `/home` and stop booting. 
