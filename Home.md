@@ -20,6 +20,7 @@ Welcome to the qemu wiki!
   * bmp280 (pressure, temp)
   * ucd90160 (witherspoon power-supply)
   * cffps1 (witherspoon power-supply)
+  * PCA 9548 (I2C mux)
 
 * WDT
   * reset mask registers
@@ -53,8 +54,16 @@ Welcome to the qemu wiki!
 
 # Upstream
 
-## target for qemu-5.2
-*  Supermicro X11 BMC (AST2600) machine
+## qemu-6.0
+* SFDP support 
+* New EMC device model
+* New g220a-bmc board 
+* support for the new SPI driver from Aspeed
+
+## qemu-5.2
+* LED model support for the PCA9552
+* machine option to define flash models
+*  Supermicro X11 BMC (AST2400) machine
 
 ## qemu-5.1
 * AST2600
