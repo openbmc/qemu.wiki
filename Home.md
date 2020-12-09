@@ -18,7 +18,7 @@ Welcome to the qemu wiki!
   * dps310 (pressure, temp)
   * max31785a (fan control)
   * bmp280 (pressure, temp)
-  * ucd90160 (witherspoon power-supply)
+  * ucd90160 (witherspoon power-sequencer)
   * cffps1 (witherspoon power-supply)
   * PCA 9548 (I2C mux)
 
