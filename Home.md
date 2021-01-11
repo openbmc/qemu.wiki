@@ -1,7 +1,15 @@
 Welcome to the qemu wiki!
 
 # TODO
-  
+
+* Add intersil,isl68137
+* Add adi,adm1272
+* Add adi,adm1266
+* Add max34451
+* Add maxim,max31725
+* Add maxim,max31790
+* Add ssif bmc device
+
 * LPC controller
 
 * Clock infrastructure
@@ -35,6 +43,10 @@ Welcome to the qemu wiki!
   * Secure boot
 
 # Development in progress
+
+## Devices
+
+* Add nxp,pca9546 i2c switch
 
 ## Controllers
 
