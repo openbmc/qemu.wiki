@@ -170,3 +170,11 @@ qemu-system-arm -M tacoma-bmc -nic user,hostfwd=::2222-:22,tftp=/srv/tftp/ -nogr
 ```
 
 Note that the image as of 2020-10-08 will fail to mount `/home` and stop booting. 
+
+### USB host mode
+
+To emulate a USB mass storage device plugged into the host port of the BMC:
+
+```
+-usb -drive if=none,id=usbstick,format=raw,file=test.img -device usb-storage,drive=usbstick
+```
