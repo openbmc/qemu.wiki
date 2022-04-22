@@ -2,51 +2,49 @@ Welcome to the qemu wiki!
 
 # TODO
 
-* Add intersil,isl68137
-* Add adi,adm1272
-* Add adi,adm1266
-* Add max34451
-* Add maxim,max31725
-* Add maxim,max31790
-* Add ssif bmc device
-
-* LPC controller
-
-* Clock infrastructure
-  * Derive clock rates from strapping and SCU clock registers
-  * [Clock framework API](https://lists.gnu.org/archive/html/qemu-devel/2018-10/msg00310.html) from GreenSoCs
-
-* NCSI support
-  * currently only a fake user mode network stack (slirp) [backend](https://github.com/openbmc/qemu/commit/aa3a881f2d3d55f0c2e738c35400eefe53cf275c).
-
-* OCC model ?
-
-* Devices
+* Devices :
+  * Add intersil,isl68137
+  * Add adi,adm1266
+  * Add maxim,max31725
+  * Add maxim,max31790
+  * Add ssif bmc device
   * ir35221 (hardware monitoring)
-  * dps310 (pressure, temp)
   * max31785a (fan control)
   * bmp280 (pressure, temp)
   * ucd90160 (witherspoon power-sequencer)
   * cffps1 (witherspoon power-supply)
-  * PCA 9548 (I2C mux)
+
+* Clock infrastructure
+  * Derive clock rates from strapping and SCU clock registers
+  * [Clock framework API](https://qemu.readthedocs.io/en/latest/devel/clocks.html) from GreenSoCs
+
+* NCSI support
+  * currently only a fake user mode network stack (slirp) [backend](https://github.com/openbmc/qemu/commit/aa3a881f2d3d55f0c2e738c35400eefe53cf275c).
 
 * WDT
-  * reset mask registers
+  * reset mask registers support
 
 * MCTP/PLDM models
   * requires PCI bus for transport ?  
-
-* AST2600 Booting
-  * eMMC model
-  * boot from eMMC
-  * boot from SPL in SRAM
-  * Secure boot
 
 # Development in progress
 
 ## Devices
 
-* Add nxp,pca9546 i2c switch
+* SFDP support for flash devices m25p80
+  * rework needed on table definitions
+
+* eMMC device model 
+
+  * eMMC model (done)
+  * boot from eMMC (done)
+  * boot from SPL in SRAM (done)
+  * Secure boot (done)
+  * lacks reviewers.
+
+## Boards 
+
+* AST1030 (reviewed) 
 
 ## Controllers
 
@@ -58,18 +56,52 @@ Welcome to the qemu wiki!
   * dummy implementation done, no register handling, just a serial backend.
   * use -chardev for external connection
 
-* ADC
-  * requires support for unaligned accesses
-
 * FSI 
-  * review yet to be done 
+  * too big to merge ?  
+
+* FMC WDT2 support 
+  * need to introduce a new watchodog logic under FMC
+
+* AST2600 I2C new mode
+
+* AST1030 GPIO 
 
 # Upstream
 
+## qemu-7.1
+
+* AST1030 (in plans) 
+* HACE accumulative mode
+
+## qemu-7.0
+* SMC cleanups
+* Bletchley board
+* SBC model
+* Removal of swift-bmc machine 
+* AST2600 fixes
+* Dummy AST2600 Display Port MCU
+* Dummy AST2600 I3C support 
+
+## qemu-6.2
+* GPIO fixes
+* fp5280g2-bmc board
+* Basic ADC model
+* Aspeed SMC cleanups
+* fuji board
+* DPS310 device model 
+* AST2600 A3 support 
+
+## qemu-6.1
+* XDMA AST2600 fixes
+* rainier board
+* pca954x i2c-mux
+* quanta-q7l1-bmc board
+* Hash and Crypto Engine model
+
 ## qemu-6.0
-* SFDP support 
-* New EMC device model
-* New g220a-bmc board 
+* AST2600 fixes
+* Simple LPC model and KCS
+* New g220a-bmc board with FRU definitions
 * support for the new SPI driver from Aspeed
 
 ## qemu-5.2
