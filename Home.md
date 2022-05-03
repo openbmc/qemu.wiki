@@ -44,8 +44,6 @@ Welcome to the qemu wiki!
 
 ## Boards 
 
-* AST1030 (reviewed) 
-
 ## Controllers
 
 * BT device  (part of the LPC Controller)
@@ -70,7 +68,7 @@ Welcome to the qemu wiki!
 
 ## qemu-7.1
 
-* AST1030 (in plans) 
+* AST1030 Soc and eval board
 * HACE accumulative mode
 
 ## qemu-7.0
